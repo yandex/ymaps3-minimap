@@ -1,4 +1,4 @@
-import {LOCATION} from '../common';
+import {LOCATION, MINIMAP_SIZE, MINIMAP_ZOOM_OFFSET} from '../common';
 
 window.map = null;
 
@@ -9,9 +9,9 @@ async function main() {
 
     const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = reactify.module(ymaps3);
 
-    const {useState, useCallback} = React;
+    const {useState} = React;
 
-    const {YMapButtonExample} = reactify.module(await ymaps3.import('ymaps3-minimap'));
+    const {YMapMiniMap} = reactify.module(await ymaps3.import('ymaps3-minimap'));
 
     ReactDOM.render(
         <React.StrictMode>
@@ -21,15 +21,25 @@ async function main() {
     );
 
     function App() {
-        const [location, setLocation] = useState(LOCATION);
-        const onClick = useCallback(() => alert('Click!'), []);
+        const [collapsed, setCollapsed] = useState(false);
+
+        const onCollapsedChange = (value: boolean) => {
+            setCollapsed(!value);
+        };
 
         return (
-            <YMap location={location} ref={(x) => (map = x)}>
+            <YMap location={LOCATION} ref={(x) => (map = x)}>
                 <YMapDefaultSchemeLayer />
+
                 <YMapDefaultFeaturesLayer />
-                <YMapControls position="right">
-                    <YMapButtonExample text={'My button'} onClick={onClick} />
+
+                <YMapControls position="left bottom">
+                    <YMapMiniMap
+                        collapsed={collapsed}
+                        onCollapsedChange={onCollapsedChange}
+                        size={MINIMAP_SIZE}
+                        zoomOffset={MINIMAP_ZOOM_OFFSET}
+                    />
                 </YMapControls>
             </YMap>
         );

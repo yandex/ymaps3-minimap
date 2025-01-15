@@ -1,4 +1,4 @@
-import type {YMapLocationRequest, LngLatBounds} from '@yandex/ymaps3-types';
+import type {YMapLocationRequest} from '@yandex/ymaps3-types';
 
 ymaps3.import.loaders.unshift(async (pkg) => {
     if (!pkg.startsWith('ymaps3-minimap')) {
@@ -14,9 +14,9 @@ ymaps3.import.loaders.unshift(async (pkg) => {
     return window['ymaps3-minimap'];
 });
 
-const BOUNDS: LngLatBounds = [
-    [54.58311, 25.9985],
-    [56.30248, 24.47889]
-];
-
-export const LOCATION: YMapLocationRequest = {bounds: BOUNDS};
+export const LOCATION: YMapLocationRequest = {
+    center: [37.629, 55.7521],
+    zoom: 13
+};
+export const MINIMAP_SIZE = [200, 200];
+export const MINIMAP_ZOOM_OFFSET = 5;

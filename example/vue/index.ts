@@ -1,4 +1,4 @@
-import {LOCATION} from '../common';
+import {LOCATION, MINIMAP_SIZE, MINIMAP_ZOOM_OFFSET} from '../common';
 
 window.map = null;
 
@@ -9,7 +9,7 @@ async function main() {
 
     const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = vuefy.module(ymaps3);
 
-    const {YMapButtonExample} = vuefy.module(await ymaps3.import('ymaps3-minimap'));
+    const {YMapMiniMap} = vuefy.module(await ymaps3.import('ymaps3-minimap'));
 
     const app = Vue.createApp({
         components: {
@@ -17,21 +17,25 @@ async function main() {
             YMapDefaultSchemeLayer,
             YMapDefaultFeaturesLayer,
             YMapControls,
-            YMapButtonExample
+            YMapMiniMap
         },
         setup() {
             const refMap = (ref) => {
                 window.map = ref?.entity;
             };
-            const onClick = () => alert('Click!');
-            return {LOCATION, refMap, onClick};
+            const collapsed = Vue.ref(false);
+
+            const onCollapsedChange = (value: boolean) => {
+                collapsed.value = !value;
+            };
+            return {MINIMAP_SIZE, MINIMAP_ZOOM_OFFSET, LOCATION, refMap, onCollapsedChange, collapsed};
         },
         template: `
             <YMap :location="LOCATION" :ref="refMap">
                 <YMapDefaultSchemeLayer />
                 <YMapDefaultFeaturesLayer />
-                <YMapControls position="right">
-                    <YMapButtonExample text="My button" :onClick="onClick" />
+                <YMapControls position="left bottom">
+                    <YMapMiniMap :size="MINIMAP_SIZE" :zoomOffset="MINIMAP_ZOOM_OFFSET" :onCollapsedChange="onCollapsedChange" :collapsed="collapsed" />
                 </YMapControls>
             </YMap>`
     });
