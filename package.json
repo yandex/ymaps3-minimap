@@ -1,6 +1,6 @@
 {
-    "version": "0.0.1-beta.1",
-    "name": "ymaps3-minimap",
+    "version": "0.0.0",
+    "name": "@yandex/ymaps3-minimap",
     "description": "Yandex Maps JS API 3.0 example ymaps3-minimap",
     "types": "./dist/types/index.d.ts",
     "main": "./dist/esm/index.mjs",
