@@ -1,1 +1,1 @@
-export {YMapMiniMap, YMapMiniMapProps} from './YMapMiniMap';
+export * from './YMapMiniMap';
