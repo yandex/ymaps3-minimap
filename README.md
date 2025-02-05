@@ -4,8 +4,8 @@
 
 Yandex JS API package
 
-[![npm version](https://badge.fury.io/js/ymaps3-minimap.svg)](https://badge.fury.io/js/ymaps3-minimap)
-[![npm](https://img.shields.io/npm/dm/ymaps3-minimap.svg)](https://www.npmjs.com/package/ymaps3-minimap)
+[![npm version](https://badge.fury.io/js/@yandex%2Fymaps3-minimap.svg)](https://badge.fury.io/js/@yandex%2Fymaps3-minimap)
+[![NPM Downloads](https://img.shields.io/npm/dm/%40yandex%2Fymaps3-minimap)](https://www.npmjs.com/package/@yandex/ymaps3-minimap)
 
 ## How use
 
@@ -18,7 +18,7 @@ The package is located in the `dist` folder:
 Recommended use `YMapButtonExample` as usual npm package:
 
 ```sh
-npm i ymaps3-minimap
+npm install @yandex/ymaps3-minimap
 ```
 
 and dynamic import
@@ -29,7 +29,7 @@ async function main() {
   await ymaps3.ready;
   const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = ymaps3;
 
-  const {YMapMiniMap} = await ymaps3.import('ymaps3-minimap');
+  const {YMapMiniMap} = await ymaps3.import('@yandex/ymaps3-minimap');
 
   let collapsed = false;
 
@@ -46,7 +46,6 @@ async function main() {
   const minimap = new YMapMiniMap({size: [200, 200], zoomOffset: 5, collapsed, onButtonClick});
   map.addChild(new YMapControls({position: 'left bottom'}).addChild(minimap));
 }
-
 ```
 
 You also need to import css styles into your project:
@@ -63,21 +62,22 @@ You can use CDN with module loading handler in JS API on your page.
 Just use `ymaps3.import`:
 
 ```js
-const pkg = await ymaps3.import('ymaps3-minimap');
+const pkg = await ymaps3.import('@yandex/ymaps3-minimap');
 ```
 
 By default `ymaps3.import` can load self modules.
 If you want also load your package, should register cdn:
 
 ```js
-ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', 'ymaps3-minimap@latest');
+ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', '@yandex/ymaps3-minimap@latest');
 ```
 
 ### YMapMiniMap props description
+
 | Name                 | Type                       | Default   | Description                                                                                                 |
-|:---------------------|:---------------------------|:----------|:------------------------------------------------------------------------------------------------------------|
-| size                 | [number, number]           | [128, 90] | Size of the mini-map in pixels.                                                                                       |
-| zoomOffset           | number                     | 5       | Difference in zoom levels between the overview map and the main map.                                        |
+| :------------------- | :------------------------- | :-------- | :---------------------------------------------------------------------------------------------------------- |
+| size                 | [number, number]           | [128, 90] | Size of the mini-map in pixels.                                                                             |
+| zoomOffset           | number                     | 5         | Difference in zoom levels between the overview map and the main map.                                        |
 | zoomRange            | {min: number; max: number} |           | Zoom range of the mini-map. Can be used to fix the zoom level.                                              |
 | showBounds           | boolean                    | true      | Display the boundaries of the main map's visible area on the mini-map.                                      |
 | controllable         | boolean                    | true      | Ability to control the main map through the mini-map interface. Moving the mini-map will move the main map. |

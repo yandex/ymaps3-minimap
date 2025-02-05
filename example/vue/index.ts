@@ -9,7 +9,7 @@ async function main() {
 
     const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = vuefy.module(ymaps3);
 
-    const {YMapMiniMap} = vuefy.module(await ymaps3.import('ymaps3-minimap'));
+    const {YMapMiniMap} = vuefy.module(await ymaps3.import('@yandex/ymaps3-minimap'));
 
     const app = Vue.createApp({
         components: {

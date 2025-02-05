@@ -11,7 +11,7 @@ async function main() {
 
     const {useState} = React;
 
-    const {YMapMiniMap} = reactify.module(await ymaps3.import('ymaps3-minimap'));
+    const {YMapMiniMap} = reactify.module(await ymaps3.import('@yandex/ymaps3-minimap'));
 
     ReactDOM.render(
         <React.StrictMode>

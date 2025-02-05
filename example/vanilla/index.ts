@@ -6,7 +6,7 @@ async function main() {
     await ymaps3.ready;
     const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = ymaps3;
 
-    const {YMapMiniMap} = await ymaps3.import('ymaps3-minimap');
+    const {YMapMiniMap} = await ymaps3.import('@yandex/ymaps3-minimap');
 
     let collapsed = false;
 
