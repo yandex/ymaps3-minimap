@@ -224,7 +224,8 @@ export class YMapMiniMap extends ymaps3.YMapGroupEntity<YMapMiniMapProps, Defaul
                     this._updateBoundsFeature();
                     this._minimapUpdating = false;
                 }
-            }
+            },
+            onResize: () => this._onMapUpdate()
         });
         return listener;
     }
