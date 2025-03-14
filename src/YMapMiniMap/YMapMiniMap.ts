@@ -224,8 +224,7 @@ export class YMapMiniMap extends ymaps3.YMapGroupEntity<YMapMiniMapProps, Defaul
                     this._updateBoundsFeature();
                     this._minimapUpdating = false;
                 }
-            },
-            onResize: () => this._onMapUpdate()
+            }
         });
         return listener;
     }
@@ -268,7 +267,8 @@ export class YMapMiniMap extends ymaps3.YMapGroupEntity<YMapMiniMapProps, Defaul
         }
 
         this._mapListener = new ymaps3.YMapListener({
-            onUpdate: () => this._onMapUpdate()
+            onUpdate: () => this._onMapUpdate(),
+            onResize: () => this._onMapUpdate(),
         });
         this.addChild(this._mapListener);
 
