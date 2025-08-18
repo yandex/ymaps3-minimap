@@ -15,7 +15,7 @@ The package is located in the `dist` folder:
 - `dist/esm` es6 modules for direct connection in your project
 - `dist/index.js` Yandex JS Module
 
-Recommended use `YMapButtonExample` as usual npm package:
+Recommended use `ymaps3-minimap` as usual npm package:
 
 ```sh
 npm install @yandex/ymaps3-minimap
@@ -29,7 +29,7 @@ async function main() {
   await ymaps3.ready;
   const {YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls} = ymaps3;
 
-  const {YMapMiniMap} = await ymaps3.import('@yandex/ymaps3-minimap');
+  const {YMapMiniMap} = await import('@yandex/ymaps3-minimap');
 
   let collapsed = false;
 
@@ -59,17 +59,18 @@ You also need to import css styles into your project:
 
 You can use CDN with module loading handler in JS API on your page.
 
-Just use `ymaps3.import`:
-
-```js
-const pkg = await ymaps3.import('@yandex/ymaps3-minimap');
-```
-
 By default `ymaps3.import` can load self modules.
 If you want also load your package, should register cdn:
 
 ```js
 ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', '@yandex/ymaps3-minimap@latest');
+```
+
+Just use `ymaps3.import`:
+
+```js
+await ymaps3.ready;
+const {YMapMiniMap} = await ymaps3.import('@yandex/ymaps3-minimap');
 ```
 
 ### YMapMiniMap props description

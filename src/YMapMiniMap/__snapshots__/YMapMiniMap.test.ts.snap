@@ -23,18 +23,14 @@ exports[`YMap smoke test should make map 1`] = `
                 {
                   "attributes": {
                     "class": "ymaps3x0--layer ymaps3x0--tile-layer",
-                    "style": "perspective: 1597.3177456394797px; opacity: 1;",
+                    "style": "opacity: 1; perspective: 1597.3177456394797px;",
                   },
                   "children": [
                     {
                       "attributes": {
                         "class": "ymaps3x0--tile-layer__container",
                         "data-z": "9",
-                        "style": "transform: 
-            rotateX(0.00000rad)
-            translate3d(0px, 0px, 0px)
-            rotateZ(0.00000rad) translate3d(0px, 0px, 0px)
-        ;",
+                        "style": "transform: rotateX(0.00000rad) translate3d(0px, 0px, 0px) rotateZ(0.00000rad) translate3d(0px, 0px, 0px); z-index: 9;",
                       },
                       "nodeName": "ymaps",
                     },
@@ -95,18 +91,14 @@ exports[`YMap smoke test should make map 1`] = `
                             {
                               "attributes": {
                                 "class": "ymaps3x0--layer ymaps3x0--tile-layer",
-                                "style": "perspective: 119.42562584220408px; opacity: 1;",
+                                "style": "opacity: 1; perspective: 119.42562584220408px;",
                               },
                               "children": [
                                 {
                                   "attributes": {
                                     "class": "ymaps3x0--tile-layer__container",
                                     "data-z": "1",
-                                    "style": "transform: 
-            rotateX(0.00000rad)
-            translate3d(0px, 0px, 104.49742261192857px)
-            rotateZ(0.00000rad) translate3d(-79px, 37px, 0px)
-        ;",
+                                    "style": "transform: rotateX(0.00000rad) translate3d(0px, 0px, 104.49742261192857px) rotateZ(0.00000rad) translate3d(-79px, 37px, 0px); z-index: -3;",
                                   },
                                   "nodeName": "ymaps",
                                 },
@@ -114,11 +106,7 @@ exports[`YMap smoke test should make map 1`] = `
                                   "attributes": {
                                     "class": "ymaps3x0--tile-layer__container",
                                     "data-z": "4",
-                                    "style": "transform: 
-            rotateX(0.00000rad)
-            translate3d(0px, 0px, 0px)
-            rotateZ(0.00000rad) translate3d(0px, 0px, 0px)
-        ;",
+                                    "style": "transform: rotateX(0.00000rad) translate3d(0px, 0px, 0px) rotateZ(0.00000rad) translate3d(0px, 0px, 0px); z-index: 4;",
                                   },
                                   "nodeName": "ymaps",
                                 },
@@ -142,7 +130,7 @@ exports[`YMap smoke test should make map 1`] = `
                             {
                               "attributes": {
                                 "class": "ymaps3x0--layer ymaps3x0--graphics-layer",
-                                "style": "perspective: 119.42562584220408px; opacity: 1;",
+                                "style": "opacity: 1; perspective: 119.42562584220408px;",
                               },
                               "children": [
                                 {
